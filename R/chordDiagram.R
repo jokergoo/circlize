@@ -1106,15 +1106,16 @@ chordDiagramFromDataFrame = function(
 
 		group = group[intersect(names(group), cate)]
 		
-		tg = table(group)
-		group_lt = split(names(group), group)
+		group_lt = split(names(group), group, drop = TRUE)
 
 		sn_by_group = unlist(group_lt)
 
 		cate = intersect(sn_by_group, cate)
 		xsum = xsum[cate]
 
-		gap.after = c(unlist(lapply(tg, function(x) c(rep(small.gap, x-1), big.gap))))
+		gap.after = unlist(lapply(group_lt, function(sectors) {
+			c(rep(small.gap, length(sectors) - 1), big.gap)
+		}))
 		names(gap.after) = sn_by_group
 	}
 

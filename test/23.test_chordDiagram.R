@@ -63,3 +63,21 @@ mat = matrix(rnorm(25), 5, 5)
 mat2 = mat
 mat2[, 2] = 0
 chordDiagram(mat2)
+
+## test groups without sectors in the plotted data
+circos.clear()
+links = data.frame(from = c("A", "B", "C"), to = c("B", "C", "A"), value = 1:3)
+group = factor(c(A = "second", B = "first", C = "second", D = "unused"),
+               levels = c("first", "unused", "second"))
+chordDiagram(links, group = group, big.gap = 10, small.gap = 2)
+sectors = get.all.sector.index()
+stopifnot(identical(sectors, c("B", "A", "C")))
+starts = sapply(sectors, function(sector) {
+	get.cell.meta.data("cell.start.degree", sector.index = sector)
+})
+ends = sapply(sectors, function(sector) {
+	get.cell.meta.data("cell.end.degree", sector.index = sector)
+})
+gaps = (ends - starts[c(2, 3, 1)]) %% 360
+stopifnot(isTRUE(all.equal(unname(gaps), c(10, 2, 10))))
+circos.clear()

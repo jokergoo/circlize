@@ -1487,7 +1487,8 @@ circos.genomicText = function(
 # -rou1 Pass to `circos.link`.
 # -rou2 Pass to `circos.link`.
 # -col Pass to `circos.link`, length can be either one or nrow of ``region1``.
-# -lwd Pass to `circos.link`, length can be either one or nrow of ``region1``.
+# -lwd Line width for links between points and outline width for filled ribbons.
+#      Length can be one or the number of rows in ``region1``.
 # -lty Pass to `circos.link`, length can be either one or nrow of ``region1``.
 # -border Pass to `circos.link`, length can be either one or nrow of ``region1``.
 # -... Pass to `circos.link`.
@@ -1495,12 +1496,24 @@ circos.genomicText = function(
 # == details
 # Of course, number of rows should be same in ``region1`` and ``region2``.
 #
+# Each ribbon spans the intervals specified by the two rows. With
+# ``border = NA``, only the fill is drawn. Supply a visible border color to
+# show different outline widths. Use ``reduce_to_mid_line = TRUE`` to draw lines
+# between the interval midpoints and control their widths with ``lwd``.
+#
 # If you want to have more controls on links, please use `circos.link` directly.
 #
 # == seealso
 # https://jokergoo.github.io/circlize_book/book/genomic-plotting-region.html#genomic-links
 #
 # == example
+# from = data.frame(sector = "A", start = c(10, 60), end = c(20, 75))
+# to = data.frame(sector = "B", start = c(10, 60), end = c(20, 75))
+# circos.initialize(c("A", "B"), xlim = c(0, 100))
+# circos.genomicLink(from, to, rou = 0.85, col = c("red", "blue"),
+#                    border = "black", lwd = c(3, 5))
+# circos.clear()
+#
 # \donttest{
 # set.seed(123)
 #

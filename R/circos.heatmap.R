@@ -305,11 +305,25 @@ circos.heatmap.validate = function(mat_list) {
 # -show.sector.labels Whether to show sector labels.
 # -cell_width Relative widths of heatmap cells.
 # -... Pass to `circos.track` which draws the heatmap track.
+#
+# == details
+# The first call to `circos.heatmap` initializes the heatmap layout. Use
+# `circos.heatmap.initialize` when you need to add other tracks first.
+# Each heatmap adds a track with the same sector and row order.
+# After using `circos.initialize`, call `circos.clear` before starting a heatmap.
 # 
 # == seealso
 # https://jokergoo.github.io/2020/05/21/make-circular-heatmaps/
 #
 # == example
+# sizes = c(1, 2, 4, 3)
+# groups = rep(c("A", "B"), each = 2)
+# colors = colorRamp2(c(1, 4), c("white", "steelblue"))
+# circos.heatmap.initialize(sizes, split = groups, cluster = FALSE)
+# circos.heatmap(sizes, col = colors)
+# circos.heatmap(rev(sizes), col = colors)
+# circos.clear()
+#
 # \donttest{
 # set.seed(123)
 # mat1 = rbind(cbind(matrix(rnorm(50*5, mean = 1), nr = 50), 
@@ -371,6 +385,8 @@ circos.heatmap = function(mat, split = NULL, col, na.col = "grey",
 		circos.heatmap.initialize(mat, split = split, cluster = cluster, 
 			clustering.method = clustering.method, distance.method = distance.method,
 			dend.callback = dend.callback, cell_width = cell_width)
+	} else if(!is.circos.heatmap.cached()) {
+		stop_wrap("Circular heatmaps require a heatmap layout. Call circos.clear(), then draw the first heatmap or call circos.heatmap.initialize().")
 	}
 
 	split = env$circos.heatmap.split
@@ -585,6 +601,14 @@ circos.heatmap = function(mat, split = NULL, col, na.col = "grey",
 # -... Pass to `circos.link`.
 #
 # == example
+# sizes = c(1, 2, 4, 3)
+# groups = rep(c("A", "B"), each = 2)
+# colors = colorRamp2(c(1, 4), c("white", "steelblue"))
+# circos.heatmap.initialize(sizes, split = groups, cluster = FALSE)
+# circos.heatmap(sizes, col = colors)
+# circos.heatmap(rev(sizes), col = colors)
+# circos.clear()
+#
 # \donttest{
 # set.seed(123)
 # mat = matrix(rnorm(100*10), nrow = 100)

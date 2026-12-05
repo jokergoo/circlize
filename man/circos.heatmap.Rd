@@ -46,10 +46,24 @@ circos.heatmap(mat, split = NULL, col, na.col = "grey",
   \item{...}{Pass to \code{\link{circos.track}} which draws the heatmap track.}
 
 }
+\details{
+The first call to \code{\link{circos.heatmap}} initializes the heatmap layout. Use
+\code{\link{circos.heatmap.initialize}} when you need to add other tracks first.
+Each heatmap adds a track with the same sector and row order.
+After using \code{\link{circos.initialize}}, call \code{\link{circos.clear}} before starting a heatmap.
+}
 \seealso{
 \url{https://jokergoo.github.io/2020/05/21/make-circular-heatmaps/}
 }
 \examples{
+sizes = c(1, 2, 4, 3)
+groups = rep(c("A", "B"), each = 2)
+colors = colorRamp2(c(1, 4), c("white", "steelblue"))
+circos.heatmap.initialize(sizes, split = groups, cluster = FALSE)
+circos.heatmap(sizes, col = colors)
+circos.heatmap(rev(sizes), col = colors)
+circos.clear()
+
 \donttest{
 set.seed(123)
 mat1 = rbind(cbind(matrix(rnorm(50*5, mean = 1), nr = 50), 

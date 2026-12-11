@@ -2540,6 +2540,7 @@ circos.genomicHeatmap = function(
 # -side Side of the labels track, is it in the inside of the track where the regions are marked?
 # -labels.side Same as ``side``. It will replace ``side`` in the future versions.
 # -track.margin Bottom and top margins.
+# -family Font family for the labels. By default, use the current graphics device setting.
 #
 # == details
 # The function adds labels for the specified regions. The positions of labels are arranged
@@ -2581,7 +2582,13 @@ circos.genomicLabels = function(
 	labels_height = min(c(cm_h(1.5), max(strwidth(labels, cex = cex, font = font)))),
 	side = c("inside", "outside"), 
 	labels.side = side,
-	track.margin = circos.par("track.margin")) {
+	track.margin = circos.par("track.margin"),
+	family = NULL) {
+
+	if(!is.null(family)) {
+		old.par = par(family = family)
+		on.exit(par(old.par), add = TRUE)
+	}
 
 	bed = validate_data_frame(bed)
 	validate_region(bed, check_chr = TRUE)
@@ -2618,7 +2625,7 @@ circos.genomicLabels = function(
 		bed[, 3] = .CIRCOS.ENV$.SECTOR.DATA[all_chr_vec, "max.value"] - bed[, 3] + .CIRCOS.ENV$.SECTOR.DATA[all_chr_vec, "min.value"]
 		bed[, 2:3] = bed[, 3:2]
 		circos.par(xaxis.clock.wise = TRUE)
-		on.exit(circos.par(xaxis.clock.wise = FALSE))
+		on.exit(circos.par(xaxis.clock.wise = FALSE), add = TRUE)
 	}
 
 	chr = get.all.sector.index()[1]

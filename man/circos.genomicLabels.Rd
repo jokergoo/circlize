@@ -24,7 +24,8 @@ circos.genomicLabels(
     labels_height = min(c(cm_h(1.5), max(strwidth(labels, cex = cex, font = font)))),
     side = c("inside", "outside"),
     labels.side = side,
-    track.margin = circos.par("track.margin"))
+    track.margin = circos.par("track.margin"),
+    family = NULL)
 }
 \arguments{
 
@@ -45,6 +46,8 @@ circos.genomicLabels(
   \item{side}{Side of the labels track, is it in the inside of the track where the regions are marked?}
   \item{labels.side}{Same as \code{side}. It will replace \code{side} in the future versions.}
   \item{track.margin}{Bottom and top margins.}
+  \item{family}{Font family for the labels. By default, use the current graphics device setting.
+}
 
 }
 \details{

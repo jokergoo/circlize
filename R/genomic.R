@@ -2130,12 +2130,29 @@ normalizeToDataFrame = function(data, sort = FALSE) {
 # corresponds to the distance to neighbour regions (log-based). So if there is a drop-down on
 # the plot, it means there is a cluster of regions at that area.
 #
+# A chromosome with one region has no within-chromosome distance. Its region
+# is omitted from the rainfall points. A separate track can show its location,
+# as in the example below.
+#
 # On the plot, y-axis are log10-transformed.
 #
 # == seealso
 # https://jokergoo.github.io/circlize_book/book/high-level-genomic-functions.html#genomic-density-and-rainfall-plot
 #
 # == example
+# bed = data.frame(chr = c("chr1", "chr2", "chr2"),
+#                  start = c(15, 4, 35), end = c(23, 10, 41))
+# distance = rainfallTransform(bed, mode = "min")
+# singletons = distance[is.na(distance$dist), 1:3, drop = FALSE]
+#
+# circos.genomicInitialize(bed, plotType = "labels")
+# circos.genomicRainfall(bed, mode = "min")
+# circos.genomicTrack(singletons, ylim = c(0, 1),
+#     panel.fun = function(region, value, ...) {
+#         circos.genomicPoints(region, rep(0.5, nrow(region)), pch = 16)
+#     })
+# circos.clear()
+#
 # \donttest{
 # load(system.file(package = "circlize", "extdata", "DMR.RData"))
 #
@@ -2215,6 +2232,9 @@ circos.genomicRainfall = function(
 # == values
 # If the input is a two-column data frame, the function returnes a data frame with three columns: start position, end position and distance.
 # And if the input is a bed-format data frame, there will be the chromosome column added.
+#
+# Distances are calculated within each chromosome. When a chromosome has
+# only one region, its distance is `NA`.
 #
 # The row order of the returned data frame is as same as the input one.
 #

@@ -23,6 +23,9 @@ rainfallTransform(
 If the input is a two-column data frame, the function returnes a data frame with three columns: start position, end position and distance.
 And if the input is a bed-format data frame, there will be the chromosome column added.
 
+Distances are calculated within each chromosome. When a chromosome has
+only one region, its distance is \code{NA}.
+
 The row order of the returned data frame is as same as the input one.
 }
 \examples{

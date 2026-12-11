@@ -36,12 +36,29 @@ Rainfall plot can be used to visualize distribution of regions. On the plot, y-a
 corresponds to the distance to neighbour regions (log-based). So if there is a drop-down on
 the plot, it means there is a cluster of regions at that area.
 
+A chromosome with one region has no within-chromosome distance. Its region
+is omitted from the rainfall points. A separate track can show its location,
+as in the example below.
+
 On the plot, y-axis are log10-transformed.
 }
 \seealso{
 \url{https://jokergoo.github.io/circlize_book/book/high-level-genomic-functions.html#genomic-density-and-rainfall-plot}
 }
 \examples{
+bed = data.frame(chr = c("chr1", "chr2", "chr2"),
+                 start = c(15, 4, 35), end = c(23, 10, 41))
+distance = rainfallTransform(bed, mode = "min")
+singletons = distance[is.na(distance$dist), 1:3, drop = FALSE]
+
+circos.genomicInitialize(bed, plotType = "labels")
+circos.genomicRainfall(bed, mode = "min")
+circos.genomicTrack(singletons, ylim = c(0, 1),
+    panel.fun = function(region, value, ...) {
+        circos.genomicPoints(region, rep(0.5, nrow(region)), pch = 16)
+    })
+circos.clear()
+
 \donttest{
 load(system.file(package = "circlize", "extdata", "DMR.RData"))
 

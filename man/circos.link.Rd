@@ -71,6 +71,13 @@ Drawing links does not create any track. So you can think it is independent of t
 By default you only need to set \code{sector.index1}, \code{point1}, \code{sector.index2} and \code{point2}. The
 links would look nice.
 
+An out-of-sector note means that a coordinate in \code{point1} or \code{point2} lies
+beyond the data x-limits of its corresponding sector, allowing a small numerical
+tolerance. The first-end note refers to \code{sector.index1} and the second-end
+note to \code{sector.index2}. Drawing continues after either note.
+For an interval, check both endpoints against the sector's data range from
+\code{\link{circos.initialize}}.
+
 Please refer to the vignette for detailed explanation.
 }
 \seealso{

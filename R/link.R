@@ -43,6 +43,13 @@
 # By default you only need to set ``sector.index1``, ``point1``, ``sector.index2`` and ``point2``. The
 # links would look nice.
 #
+# An out-of-sector note means that a coordinate in ``point1`` or ``point2`` lies
+# beyond the data x-limits of its corresponding sector, allowing a small numerical
+# tolerance. The first-end note refers to ``sector.index1`` and the second-end
+# note to ``sector.index2``. Drawing continues after either note.
+# For an interval, check both endpoints against the sector's data range from
+# `circos.initialize`.
+#
 # Please refer to the vignette for detailed explanation.
 #
 # == seealso

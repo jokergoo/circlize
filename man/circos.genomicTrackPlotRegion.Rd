@@ -19,7 +19,9 @@ circos.genomicTrackPlotRegion(
 \arguments{
 
   \item{data}{A bed-file-like data frame or a list of data frames}
-  \item{ylim}{If it is \code{NULL}, the value will be calculated from data. If \code{stack} is set to \code{TRUE}, this value is ignored.}
+  \item{ylim}{If \code{NULL}, the value is calculated from numeric value columns after the first three BED columns.
+ Supply \code{ylim} on each track that has only coordinates or non-numeric values.
+ If \code{stack} is set to \code{TRUE}, this value is ignored.}
   \item{stack}{whether to plot in a "stack" mode.}
   \item{numeric.column}{Columns of numeric values in \code{data} that will be used for plotting.  If \code{data} is a data frame list, \code{numeric.column} should be either length of one or length of \code{data}. If value of \code{numeric.column} is not set, its value will depend on the structure of \code{data}. If \code{data} is a data frame, the default value for \code{numeric.column} is all the numeric column starting from the fourth column. If \code{data} is a list of data frame, the default value for \code{numeric.column} is a vector which have the same length as \code{data} and the value in default \code{numeric.column} is the index of the first numeric column in corresponding data frame.}
   \item{jitter}{Numeric. Only works for adding points in \code{circos.genomicTrackPlotRegion} under \code{stack} mode}
@@ -60,7 +62,13 @@ add \code{...} as an additional argument into \code{circos.genomicPoints}.
 \url{https://jokergoo.github.io/circlize_book/book/genomic-plotting-region.html} and \url{https://jokergoo.github.io/circlize_book/book/modes-of-input.html}
 }
 \examples{
-# There is no example
-NULL
+bed = data.frame(chr = c("chr1", "chr2"), start = c(0, 0), end = c(100, 100))
+circos.genomicInitialize(bed)
+circos.genomicLabels(bed, labels = bed$chr, side = "outside")
+circos.genomicTrack(bed, ylim = c(0, 1),
+    panel.fun = function(region, value, ...) {
+        circos.genomicRect(region, ybottom = 0, ytop = 1, ...)
+    })
+circos.clear()
 
 }

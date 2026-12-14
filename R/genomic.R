@@ -462,7 +462,9 @@ circos.genomicAxis = function(
 #
 # == param
 # -data A bed-file-like data frame or a list of data frames
-# -ylim If it is ``NULL``, the value will be calculated from data. If ``stack`` is set to ``TRUE``, this value is ignored.
+# -ylim If ``NULL``, the value is calculated from numeric value columns after the first three BED columns.
+#       Supply ``ylim`` on each track that has only coordinates or non-numeric values.
+#       If ``stack`` is set to ``TRUE``, this value is ignored.
 # -stack whether to plot in a "stack" mode.
 # -numeric.column Columns of numeric values in ``data`` that will be used for plotting. 
 #                 If ``data`` is a data frame list, ``numeric.column`` should be either length of one or length of ``data``.
@@ -511,6 +513,16 @@ circos.genomicAxis = function(
 #
 # == seealso
 # https://jokergoo.github.io/circlize_book/book/genomic-plotting-region.html and https://jokergoo.github.io/circlize_book/book/modes-of-input.html
+#
+# == example
+# bed = data.frame(chr = c("chr1", "chr2"), start = c(0, 0), end = c(100, 100))
+# circos.genomicInitialize(bed)
+# circos.genomicLabels(bed, labels = bed$chr, side = "outside")
+# circos.genomicTrack(bed, ylim = c(0, 1),
+#     panel.fun = function(region, value, ...) {
+#         circos.genomicRect(region, ybottom = 0, ytop = 1, ...)
+#     })
+# circos.clear()
 #
 circos.genomicTrackPlotRegion = function(
 	data = NULL, 
@@ -685,13 +697,14 @@ circos.genomicTrackPlotRegion = function(
 				ylim = range(unlist(lapply(seq_along(data), function(i) {
 					gr = data[[i]]
 					if(is.na(numeric.column[i])) {
-						stop_wrap("There is no numeric column in one of your data frame which calculation of `ylim` depends on. Or you can set `ylim` explicitely.")
+						stop_wrap(paste0("Cannot infer `ylim`: data frame ", i,
+							" has no numeric value columns after the first three BED columns. Set `ylim` explicitly."))
 					}
 					range(unlist(lapply(gr[-(1:3)][ numeric.column[i] ], range, na.rm = TRUE)))
 				})))
 			} else {
 				if(length(numeric.column) == 0) {
-					stop_wrap("There is no numeric column in your data frame which calculation of `ylim` depends on. Or you can set `ylim` explicitely.")
+					stop_wrap("Cannot infer `ylim`: no numeric value columns after the first three BED columns. Set `ylim` explicitly.")
 				}
 				ylim = range(unlist(lapply(data[-(1:3)][numeric.column], range, na.rm = TRUE)))
 			}

@@ -41,6 +41,13 @@ circos.text(
 }
 \details{
 The function is similar to \code{\link[graphics]{text}}. All you need to note is the \code{facing} settings.
+
+For radial labels that extend outward, use \code{facing = "clockwise"} and
+\code{adj = c(0, 0.5)} to anchor each label at its edge nearest the circle.
+\code{niceFacing = TRUE} keeps the labels readable on both sides of the circle.
+A negative first component of \code{adj} adds a gap proportional to the label width.
+Use a fixed offset in \code{y}, such as \code{\link{mm_y}}, to give labels of
+different widths the same gap.
 }
 \seealso{
 \url{https://jokergoo.github.io/circlize_book/book/graphics.html#text}
@@ -63,5 +70,18 @@ circos.trackPlotRegion(sectors, ylim = c(0, 10),
     circos.text(7, 9, "====bending.outside====", facing = "bending.outside",
         cex = 0.8)
 })
+circos.clear()
+
+# Place labels 2 mm outside the chord diagram's grid track.
+labels = c("A", "Long label")
+links = matrix(c(1, 2, 2, 1), nrow = 2, dimnames = list(labels, labels))
+circos.par(track.margin = c(0, 0))
+chordDiagram(links, annotationTrack = "grid",
+    preAllocateTracks = list(track.height = mm_h(25)))
+circos.track(track.index = 1, panel.fun = function(x, y) {
+    circos.text(CELL_META$xcenter, CELL_META$cell.ylim[1] + mm_y(2),
+        CELL_META$sector.index, facing = "clockwise", niceFacing = TRUE,
+        adj = c(0, 0.5))
+}, bg.border = NA)
 circos.clear()
 }
